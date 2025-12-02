@@ -1,4 +1,6 @@
-/* Slick overrides for ServicesForCustomers */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Work+Sans:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Chakra+Petch:wght@500&display=swap');
+
 .jiffy-slider .slick-list,
 .jiffy-slider .slick-list:active { cursor: default !important; }
 
@@ -9,8 +11,6 @@
 .jiffy-slider .custom-card { width: 92% !important; margin: 0 auto; }
 
 .custom-slider-container { padding: 20px; max-width: 100%; position: relative; }
-
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Work+Sans:wght@600&display=swap');
 
         .category-chooser {
           border-radius: 42px;
@@ -161,7 +161,6 @@
           filter: brightness(1.06);
         }
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Chakra+Petch:wght@500&display=swap');
 
 /* Section container uses Fredoka by default */
 .sfc-section {

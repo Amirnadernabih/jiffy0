@@ -1,11 +1,31 @@
 import { Container, Row, Col, Form, Button, InputGroup } from "react-bootstrap";
 import { Eye } from "react-bootstrap-icons";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext.jsx";
 import JiffyLogo from "../../../src/assets/Jiffy-logo.png";
 import "./Auth.css";
 
 export default function CustomerSignUp() {
   const [showPwd, setShowPwd] = useState(false);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { signup } = useAuth();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await signup({ firstName, lastName, email, password }, 'user');
+      navigate('/user');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <Container fluid className="auth-container p-0">
@@ -71,21 +91,21 @@ export default function CustomerSignUp() {
               <hr className="flex-grow-1" />
             </div>
 
-            <Form>
+            <Form onSubmit={handleSubmit}>
               <Row className="g-3">
                 <Col sm={6}>
                   <Form.Label>First Name</Form.Label>
-                  <Form.Control placeholder="eg. John" aria-label="First name" />
+                  <Form.Control placeholder="eg. John" aria-label="First name" value={firstName} onChange={(e)=>setFirstName(e.target.value)} />
                 </Col>
                 <Col sm={6}>
                   <Form.Label>Last Name</Form.Label>
-                  <Form.Control placeholder="eg. Francisco" aria-label="Last name" />
+                  <Form.Control placeholder="eg. Francisco" aria-label="Last name" value={lastName} onChange={(e)=>setLastName(e.target.value)} />
                 </Col>
               </Row>
 
             <div className="mt-3">
                 <Form.Label>Email</Form.Label>
-                <Form.Control placeholder="eg. johnfrans@gmail.com" type="email" />
+                <Form.Control placeholder="eg. johnfrans@gmail.com" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} required />
             </div>
             <div className="mt-3">
     <Form.Label>Password</Form.Label>
@@ -93,6 +113,9 @@ export default function CustomerSignUp() {
       <Form.Control
         placeholder="Enter your password"
         type={showPwd ? "text" : "password"}
+        value={password}
+        onChange={(e)=>setPassword(e.target.value)}
+        required
       />
       <Button
         variant="outline-secondary"
@@ -108,8 +131,8 @@ export default function CustomerSignUp() {
                 Must be at least 8 characters.
               </small>
 
-              <Button variant="primary" className="gradient-btn w-100" type="submit">
-                Sign Up
+              <Button variant="primary" className="gradient-btn w-100" type="submit" disabled={loading}>
+                {loading ? 'Signing Up...' : 'Sign Up'}
               </Button>
             </Form>
 

@@ -1,12 +1,15 @@
 import './Navbar.css';
 import JiffyLogo from "../../../assets/Jiffy-logo.png";
-import { Link , useLocation } from 'react-router-dom';
+import { Link , useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext.jsx';
 import { useState, useRef, useEffect } from 'react';
 
 export default function Navbar() {
   const [showOffcanvas, setShowOffcanvas] = useState(false);
   const offcanvasRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const isMapPage = location.pathname === '/user/Map';
   const isAdminPage = location.pathname.startsWith('/user/ForBusiness') || location.pathname === '/user/pricing' || location.pathname.startsWith('/user/services/businesses');
   const isBusinessContext = location.pathname.startsWith('/user/ForBusiness') || location.pathname.startsWith('/user/services/businesses');
@@ -33,6 +36,13 @@ export default function Navbar() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [showOffcanvas]);
+
+  const firstName = user?.firstName || (user?.name?.split(' ')[0] || '');
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/auth/customer/sign-in');
+  };
 
   // Close offcanvas on escape key
   useEffect(() => {
@@ -96,13 +106,25 @@ export default function Navbar() {
                 {isAdminPage ? "For Customers" : "For Businesses"}
               </Link>
             </li>
-            <li className="nav-item mx-lg-2 my-2 my-lg-0">
-             <Link to="/auth">
-              <button className="loginbtn btn btn-primary">
-                <i className="bi bi-person"></i> Log In
-              </button>
-            </Link>
-            </li>
+            {!user && (
+              <li className="nav-item mx-lg-2 my-2 my-lg-0">
+                <Link to="/auth">
+                  <button className="loginbtn btn btn-primary">
+                    <i className="bi bi-person"></i> Log In
+                  </button>
+                </Link>
+              </li>
+            )}
+            {user && (
+              <>
+                <li className="nav-item mx-lg-2 my-2 my-lg-0">
+                  <span className="nav-link">Hello, {firstName}</span>
+                </li>
+                <li className="nav-item mx-lg-2 my-2 my-lg-0">
+                  <button className="loginbtn btn btn-primary" onClick={handleLogout}>Logout</button>
+                </li>
+              </>
+            )}
           </ul>
         </div>
 
@@ -162,13 +184,25 @@ export default function Navbar() {
                   {isAdminPage ? "For Customers" : "For Businesses"}
                 </Link>
               </li>
-              <li className="nav-item mt-3">
-               <Link to="/auth" onClick={closeOffcanvas}>
-                <button className="loginbtn btn btn-primary w-100">
-                  <i className="bi bi-person"></i> Log In
-                </button>
-              </Link>
-              </li>
+              {!user && (
+                <li className="nav-item mt-3">
+                  <Link to="/auth" onClick={closeOffcanvas}>
+                    <button className="loginbtn btn btn-primary w-100">
+                      <i className="bi bi-person"></i> Log In
+                    </button>
+                  </Link>
+                </li>
+              )}
+              {user && (
+                <>
+                  <li className="nav-item mt-3">
+                    <span className="nav-link">Hello, {firstName}</span>
+                  </li>
+                  <li className="nav-item mt-3">
+                    <button className="loginbtn btn btn-primary w-100" onClick={() => { closeOffcanvas(); handleLogout(); }}>Logout</button>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>
